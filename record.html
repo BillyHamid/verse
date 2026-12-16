@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signe — enregistrer des signes</title>
+  <link rel="icon" href="img/boxa.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🤟</span>
+      <div>
+        <h1>Signe</h1>
+        <p>Enregistrer des signes avec la webcam</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Traduire</a>
+      <a href="record.html" aria-current="page">Enregistrer des signes</a>
+    </nav>
+  </header>
+
+  <main class="rec-layout">
+    <section class="rec-cam card">
+      <div class="cam-box" id="camBox">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="cam-empty" id="camEmpty">
+          <p>Démarrez la caméra ou importez une vidéo d'un signeur.</p>
+          <p class="hint">Conseils : buste et mains bien visibles, bonne lumière, fond uni.</p>
+        </div>
+        <div class="countdown" id="countdown" hidden></div>
+        <div class="rec-badge" id="recBadge" hidden>● REC</div>
+      </div>
+      <div class="row wrap">
+        <button id="camBtn" class="primary" type="button">Démarrer la caméra</button>
+        <label class="btn-secondary">
+          Importer une vidéo
+          <input id="videoFile" type="file" accept="video/*" hidden />
+        </label>
+        <button id="recBtn" class="rec-btn" type="button" disabled>● Enregistrer</button>
+      </div>
+      <p class="hint" id="status">Chargement de la détection des mains…</p>
+    </section>
+
+    <section class="rec-side">
+      <div class="stage small" id="stage" aria-label="Avatar 3D">
+        <div class="stage-tag" id="stageTag">Miroir</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Nouveau signe</div>
+        <p class="hint" id="draftInfo">Enregistrez un signe pour le voir rejoué par l'avatar.</p>
+        <div class="form">
+          <label>Nom du signe (glose)
+            <input id="gloss" type="text" placeholder="ex. FAMILLE" autocomplete="off" />
+          </label>
+          <label>Mots français (séparés par des virgules)
+            <input id="words" type="text" placeholder="ex. famille, familles, parents" autocomplete="off" />
+          </label>
+          <label>Expression du visage
+            <select id="face">
+              <option value="">Neutre</option>
+              <option value="smile">Sourire</option>
+              <option value="q">Question oui/non (sourcils levés)</option>
+              <option value="wh">Question ouverte (sourcils froncés)</option>
+              <option value="yes">Acquiescement (hochement)</option>
+              <option value="neg">Négation (tête qui secoue)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row wrap">
+          <button id="replayBtn" type="button" class="btn-secondary" disabled>Rejouer</button>
+          <button id="saveBtn" type="button" class="primary" disabled>Ajouter au dictionnaire</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Mes signes enregistrés</div>
+        <ul class="lib" id="lib"></ul>
+        <div class="row wrap">
+          <button id="exportBtn" type="button" class="btn-secondary">Exporter (JSON)</button>
+          <label class="btn-secondary">
+            Importer (JSON)
+            <input id="importFile" type="file" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <p class="hint">
+          Les signes sont gardés dans ce navigateur. Pour les intégrer au projet, exportez-les et
+          enregistrez le fichier sous <code>data/signes.json</code>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/recorder.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signe — avatar traducteur en langue des signes</title>
+  <link rel="icon" href="img/boxa.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🤟</span>
+      <div>
+        <h1>Signe</h1>
+        <p>Parole → langue des signes, par un avatar 3D</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html" aria-current="page">Traduire</a>
+      <a href="record.html">Enregistrer des signes</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="stage" id="stage" aria-label="Box'A, l'avatar 3D qui signe">
+      <div class="persona" aria-live="polite">
+        <span class="persona-pic"><img src="img/boxa.svg" alt="" width="44" height="44" /><i class="persona-dot" id="personaDot"></i></span>
+        <span class="persona-text">
+          <strong>Box'A</strong>
+          <span><span class="persona-role">Interprète en langue des signes · </span><span id="personaState">en ligne</span></span>
+        </span>
+      </div>
+      <div class="stage-overlay">
+        <div class="now" id="now" aria-live="polite"></div>
+        <div class="caption" id="caption"></div>
+      </div>
+      <div class="loading" id="loading">Chargement de l'avatar…</div>
+    </section>
+
+    <aside class="panel">
+      <div class="card">
+        <button class="mic" id="mic" type="button" aria-pressed="false">
+          <span class="mic-dot" aria-hidden="true"></span>
+          <span id="micLabel">Parler</span>
+        </button>
+        <p class="hint" id="micHint">Appuyez, puis parlez en français. Box'A signe chaque phrase.</p>
+      </div>
+
+      <div class="card">
+        <label for="text" class="label">Ou écrivez une phrase</label>
+        <div class="row">
+          <input id="text" type="text" placeholder="Bonjour, je m'appelle Box'A" autocomplete="off" />
+          <button id="go" type="button" class="primary">Signer</button>
+        </div>
+        <div class="examples" id="examples"></div>
+      </div>
+
+      <div class="card">
+        <div class="label">Suite de signes (glose)</div>
+        <div class="gloss" id="gloss"><span class="muted">Rien pour l'instant</span></div>
+        <div class="row speed">
+          <label for="speed">Vitesse</label>
+          <input id="speed" type="range" min="0.4" max="1.6" step="0.1" value="1" />
+          <span id="speedVal">1.0×</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Signes disponibles</div>
+        <div class="dict" id="dict"></div>
+        <p class="hint">Les mots inconnus sont épelés avec l'alphabet manuel.</p>
+      </div>
+
+      <p class="note">
+        Langue visée : langue des signes du Burkina Faso (LSAF / langue des signes burkinabè).
+        Alphabet manuel de type ASL. Les signes de ce prototype sont approximatifs et doivent être
+        vérifiés avec des personnes sourdes du Burkina Faso.
+      </p>
+    </aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
